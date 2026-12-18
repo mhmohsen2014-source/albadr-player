@@ -1,0 +1,24 @@
+name: تحديث فهرس الدروس
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * 5"   # كل جمعة 5 صباحًا بتوقيت الرياض
+permissions:
+  contents: write
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/crawl.py
+      - name: حفظ البيانات
+        run: |
+          git config user.name "albadr-player-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "تحديث بيانات الدروس"
+          git push

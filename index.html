@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دروس الشيخ عبد الرزاق البدر</title>
+<meta name="description" content="فهرس ومشغّل شخصي غير رسمي لدروس الشيخ عبد الرزاق البدر من موقعه الرسمي al-badr.net">
+<meta name="theme-color" content="#0f5132">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#f6f5f0;--card:#fff;--ink:#1d2421;--mut:#6b736f;--acc:#0f5132;--acc2:#e7f1ec;--line:#e4e2da;--star:#c58b00}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--card:#1c211f;--ink:#e9ece9;--mut:#9aa39e;--acc:#6fcf9d;--acc2:#1f2e27;--line:#2b322f;--star:#e8b33a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 14px 6px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px}
+h1{font-size:18px;margin:0;color:var(--acc);flex:1}
+.ib{border:0;background:none;color:var(--ink);font:inherit;font-size:22px;width:40px;height:40px;cursor:pointer;border-radius:10px}
+#q{width:100%;margin-top:6px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:8px 12px 190px;max-width:760px;margin:0 auto}
+.sec{font-size:13px;color:var(--mut);margin:14px 4px 6px}
+.item{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:2px 4px}
+.item .go{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;text-align:right;padding:9px 6px;cursor:pointer}
+.item .t{display:block;font-size:15.5px}
+.item .m{display:block;font-size:12.5px;color:var(--mut)}
+.item.now{border-color:var(--acc);background:var(--acc2)}
+.item.done .t{color:var(--mut)}
+.fav{color:var(--mut)}.fav.on{color:var(--star)}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.note{background:var(--acc2);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.note a{color:var(--acc)}
+.empty{color:var(--mut);text-align:center;padding:26px 10px}
+.head2{display:flex;align-items:center;gap:6px;margin:6px 0}
+.head2 h2{font-size:17px;margin:0;flex:1}
+#player{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0002;display:none}
+#player.show{display:block}
+#pt{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ps{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seek{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);direction:ltr}
+#seek{flex:1;accent-color:var(--acc)}
+.ctr{display:flex;justify-content:center;align-items:center;gap:6px;direction:ltr}
+.ctr .ib{font-size:20px;width:46px;height:44px}
+#play{background:var(--acc);color:#fff;border-radius:50%;width:54px;height:54px;font-size:22px}
+#speed{font-size:15px;width:auto;padding:0 10px;border:1px solid var(--line)}
+#perr{font-size:13px;color:#b42318;text-align:center}
+#perr a{color:inherit}
+footer{font-size:12px;color:var(--mut);text-align:center;padding:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><button class="ib" id="back" aria-label="رجوع" hidden>→</button><h1 id="h">دروس الشيخ عبد الرزاق البدر</h1></div>
+<input id="q" type="search" placeholder="ابحث في السلاسل والدروس…" autocomplete="off">
+<nav id="tabs" aria-label="الأقسام"></nav>
+</header>
+<main id="list"><div class="empty">جاري التحميل…</div></main>
+<footer>برنامج شخصي غير رسمي. الدروس والملفات من الموقع الرسمي للشيخ <a href="https://www.al-badr.net/" target="_blank" rel="noopener">al-badr.net</a>.</footer>
+<div id="player" aria-label="المشغّل">
+  <div id="pt"></div><div id="ps"></div>
+  <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="موضع التشغيل"><span id="dur">0:00</span></div>
+  <div class="ctr">
+    <button class="ib" id="prev" aria-label="الدرس السابق">⏮</button>
+    <button class="ib" id="rew" aria-label="رجوع 15 ثانية">↺15</button>
+    <button class="ib" id="play" aria-label="تشغيل">▶</button>
+    <button class="ib" id="fwd" aria-label="تقديم 30 ثانية">30↻</button>
+    <button class="ib" id="next" aria-label="الدرس التالي">⏭</button>
+    <button class="ib" id="speed" aria-label="السرعة">1×</button>
+  </div>
+  <div id="perr" hidden></div>
+</div>
+<audio id="au" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
